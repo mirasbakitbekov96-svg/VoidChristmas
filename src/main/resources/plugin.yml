@@ -1,0 +1,6 @@
+name: VoidChristmas
+version: 1.0
+main: me.voidworld.voidchristmas.VoidChristmas
+api-version: '1.16'
+author: VoidWorld
+description: Christmas event plugin
