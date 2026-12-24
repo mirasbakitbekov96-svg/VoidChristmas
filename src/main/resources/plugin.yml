@@ -3,4 +3,15 @@ version: 1.0
 main: me.voidworld.voidchristmas.VoidChristmas
 api-version: '1.16'
 author: VoidWorld
-description: Christmas event plugin
+description: Christmas event for VoidWorld
+
+commands:
+  event:
+    description: Управление рождественским ивентом
+    usage: /event christmas start или stop
+    permission: voidchristmas.admin
+
+permissions:
+  voidchristmas.admin:
+    description: Запуск и остановка рождественского ивента
+    default: op
