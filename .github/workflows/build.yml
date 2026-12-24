@@ -9,24 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Extract source
-        run: |
-          unzip VoidChristmas-source-fixed.zip -d extracted
-
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
+          cache: maven
 
-      - name: Build plugin
-        run: |
-          cd extracted/VoidChristmas
-          mvn -B package
+      - name: Build
+        run: mvn clean package
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
         with:
           name: VoidChristmas
-          path: extracted/VoidChristmas/target/*.jar
+          path: target/*.jar
